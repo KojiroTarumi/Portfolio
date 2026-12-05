@@ -43,6 +43,9 @@ cd claude-skills
 ./install.sh --dry-run  # 何が起きるか確認だけ
 ```
 
+macOS では、外部CLI（Python 3.12・markitdown・graphify・strix・ctx7）を一括で入れる
+`./setup-mac.sh` も使えます（何度実行しても安全。`~/.zprofile` に Python 3.12 の PATH を1行追記）。
+
 インストール後、`bridge` スキルの冒頭に書かれた公式プラグインの有効化と
 各CLI（`codex` / `ctx7` / `playwright-cli` / `skillui` / `markitdown` / `strix`）の
 セットアップを済ませると、すべてのスキルが機能します（→ `docs/bridges.md`）。
