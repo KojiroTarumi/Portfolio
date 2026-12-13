@@ -55,6 +55,9 @@ if command -v graphify >/dev/null; then
   graphify install && ok "graphify skill registered" || warn "graphify install failed"
 fi
 
+step "4b. uv (runs the natural-japanese lint scripts)"
+command -v uv >/dev/null && ok "uv already installed" || { brew install uv && ok "installed uv"; }
+
 step "5. Context7 CLI"
 command -v npm >/dev/null || { warn "npm not found (install Node.js)"; }
 command -v ctx7 >/dev/null && ok "ctx7 already installed" || { npm i -g ctx7@latest && ok "installed ctx7"; }
@@ -68,7 +71,7 @@ fi
 
 step "Summary"
 printf '  %-12s %s\n' python3 "$(python3 --version 2>&1)"
-for c in markitdown graphify strix ctx7; do
+for c in markitdown graphify strix ctx7 uv; do
   if command -v "$c" >/dev/null; then printf '  %-12s OK\n' "$c"; else printf '  %-12s MISSING\n' "$c"; fi
 done
 cat <<'EOF'
